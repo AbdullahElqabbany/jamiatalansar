@@ -42,9 +42,9 @@
     
 
 	
-		<meta property="og:image" content="../assets/img/d7cb36a4-7b6d-4cda-83ad-e5a4a651b1a1.png"/>
+		<meta property="og:image" content="https://jamiatalansar.ca/assets/img/imgur-GV1xOlj.jpeg"/>
 		<meta name="twitter:card" content="summary_large_image">
-		<meta name="twitter:image" content="../assets/img/d7cb36a4-7b6d-4cda-83ad-e5a4a651b1a1.png">
+		<meta name="twitter:image" content="https://jamiatalansar.ca/assets/img/imgur-GV1xOlj.jpeg">
 	
 
   
@@ -111,6 +111,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Community Calendar – Jamiat Ul Ansar</title>
+<meta name="description" content="Upcoming events, classes and prayer time changes at Jamiat Ul Ansar in Brampton." />
+<meta property="og:description" content="Upcoming events, classes and prayer time changes at Jamiat Ul Ansar in Brampton." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
@@ -301,7 +303,7 @@
     .today-btn:hover { background: #e8c06a; }
     .today-btn:active { transform: scale(0.97); }
 
-    /* MAIN LAYOUT — full width calendar, no sidebar on desktop */
+    /* MAIN LAYOUT - full width calendar, no sidebar on desktop */
     .main-wrap {
       max-width: 1200px;
       margin: 0 auto;
@@ -446,7 +448,7 @@
       to   { opacity: 1; transform: translateX(0); }
     }
 
-    /* DESKTOP SIDEBAR — legend + upcoming only (no day detail panel) */
+    /* DESKTOP SIDEBAR - legend + upcoming only (no day detail panel) */
     .sidebar {
       display: flex;
       flex-direction: column;
@@ -701,7 +703,7 @@
       .month-controls { width: 100%; justify-content: space-between; }
       .month-label { min-width: 120px; font-size: 15px; }
 
-      /* Smaller cells on mobile — pills hidden */
+      /* Smaller cells on mobile - pills hidden */
       .cal-day { min-height: 52px; padding: 5px 4px; }
       .day-num { font-size: 13px; }
       .cal-events { display: none; }
@@ -837,10 +839,10 @@
     <div class="sheet-handle"><div class="sheet-handle-bar"></div></div>
     <div class="sheet-header">
       <div class="sheet-header-row">
-        <div class="sheet-date-label" id="sheetDateLabel">—</div>
+        <div class="sheet-date-label" id="sheetDateLabel"></div>
         <button class="sheet-close" id="sheetClose" aria-label="Close">✕</button>
       </div>
-      <div class="sheet-day-num" id="sheetDayNum">—</div>
+      <div class="sheet-day-num" id="sheetDayNum"></div>
     </div>
     <div class="sheet-body" id="sheetBody">
       <p class="sheet-empty">No events scheduled</p>
@@ -916,7 +918,7 @@
           num.textContent = dayNum;
           cell.appendChild(num);
 
-          // Inline event pills — desktop only (hidden via CSS on mobile)
+          // Inline event pills - desktop only (hidden via CSS on mobile)
           if (events.length) {
             const pillsWrap = document.createElement('div');
             pillsWrap.className = 'cal-events';
