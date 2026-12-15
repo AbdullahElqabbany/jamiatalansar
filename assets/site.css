@@ -66,3 +66,9 @@ footer.site-footer a:hover { color: #e8c06a; }
   .site-footer-inner { grid-template-columns: 1fr; gap: 2rem; padding: 2.5rem 1.5rem 2rem; }
   .site-footer-bottom { padding: 1.25rem 1.5rem; flex-direction: column; }
 }
+.site-footer-support { margin: 0 0 1rem; max-width: 240px; }
+footer.site-footer a.site-footer-donate {
+  display: inline-block; background: #c8a95a; color: #0f4a2f; font-weight: 600;
+  padding: 10px 28px; border-radius: 8px;
+}
+footer.site-footer a.site-footer-donate:hover { background: #e8c06a; color: #0f4a2f; }
