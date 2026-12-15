@@ -419,6 +419,13 @@
       background-position: center center;
       filter: brightness(0.88) saturate(0.9);
     }
+    .hero-bg--alt {
+      background-image: url('assets/img/imgur-GV1xOlj.jpeg');
+      opacity: 0;
+      animation: heroSwap 16s ease-in-out infinite;
+    }
+    @keyframes heroSwap { 0%,40% { opacity: 0; } 50%,90% { opacity: 1; } 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) { .hero-bg--alt { animation: none; } }
     .hero-overlay {
       position: absolute;
       inset: 0;
@@ -1913,6 +1920,7 @@
   <!-- HERO -->
   <section class="hero">
     <div class="hero-bg"></div>
+    <div class="hero-bg hero-bg--alt"></div>
     <div class="hero-overlay"></div>
     <div class="hero-content">
       <p class="hero-eyebrow"></p>
@@ -2343,17 +2351,7 @@
   <!-- CONTACT & MAP -->
   <section id="contact">
     <div class="section-inner">
-      <div class="location-grid">
-        <div>
-          <p class="section-label">Find Us</p>
-          <h2 class="section-title">Visit Jamiat Ul Ansar</h2>
-
-          <div class="building-photo-wrap">
-            <img src="assets/img/imgur-GV1xOlj.jpeg" alt="Jamiat Ul Ansar Building Exterior" class="building-photo" />
-            <div class="building-photo-caption"></div>
-          </div>
-
-        </div>
+      <div class="location-grid" style="grid-template-columns:1fr;">
         <div class="map-card-wrap">
           <div class="map-card-header">
             <div>
@@ -2426,7 +2424,6 @@
     </div>
     <div class="site-footer-bottom">
       <span>© <span class="js-year">2026</span> Jamiat Ul Ansar. Brampton, Ontario.</span>
-      <a href="contacts/">Contact Us</a>
     </div>
   </footer>
 
