@@ -9,7 +9,7 @@
 
 /* Repeating programs.
    every: "week" (days = list of weekdays, 0 = Sunday ... 6 = Saturday)
-          "month" (nth = which week, 1-4, weekday = 0-6)
+          "month" (nth = which week, 1-4, or "last"; weekday = 0-6)
    from / to: first and last date (leave "to" out to keep it going). */
 var RECURRING_EVENTS = [
   { name: "Foundational Islamic Program", time: "11:00 AM - 12:30 PM", type: "class",
@@ -19,7 +19,7 @@ var RECURRING_EVENTS = [
     link: "/sisters/", every: "month", nth: 1, weekday: 3, from: "2026-09-01" },
 
   { name: "Family Night", time: function (d) { var m = d.getMonth(); return (m >= 10 || m <= 1) ? "After Isha" : "After Maghrib"; },
-    type: "event", link: "/familynight/", every: "month", nth: 4, weekday: 5, from: "2026-09-01" }
+    type: "event", link: "/familynight/", every: "month", nth: "last", weekday: 5, from: "2026-09-01" }
 ];
 
 /* One-time events. */
@@ -58,7 +58,8 @@ function getEvents(start, end) {
         d.setDate(d.getDate() + 1);
       } else {
         var first = new Date(d.getFullYear(), d.getMonth(), 1);
-        var day = 1 + ((e.weekday - first.getDay() + 7) % 7) + (e.nth - 1) * 7;
+        var day = 1 + ((e.weekday - first.getDay() + 7) % 7) + (e.nth === "last" ? 0 : (e.nth - 1) * 7);
+        if (e.nth === "last") { var len = new Date(d.getFullYear(), d.getMonth() + 1, 0).getDate(); while (day + 7 <= len) day += 7; }
         var hit = new Date(d.getFullYear(), d.getMonth(), day);
         if (hit >= from && hit <= to) add(e, hit);
         d = new Date(d.getFullYear(), d.getMonth() + 1, 1);
@@ -81,7 +82,6 @@ function getEvents(start, end) {
     var wd = e.date.toLocaleDateString("en-CA", { weekday: "long" });
     return '<a href="' + (e.link || "/calendar/") + '" class="event-row">' +
       '<div class="event-date"><div class="event-month">' + MONTHS[e.month] + '</div><div class="event-day">' + e.day + '</div></div>' +
-      '<div class="event-thumb-placeholder"></div>' +
       '<div class="event-info"><div class="event-name">' + e.name + '</div>' +
       '<div class="event-meta">' + wd + ' · ' + e.time + '</div></div>' +
       '<span class="event-arrow">→</span></a>';
